@@ -171,3 +171,34 @@ def _v6(t):
 t=_v6(t)
 open('index.html','w',encoding='utf8').write(t)
 print(n[0],len(s),len(t))
+
+# --- v8: Google Ads tag, click conversions, Privacy + Contact pages ---
+import glob as _gl
+_GTM="<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WRPB7XSZ');</script>"
+_GNS='<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRPB7XSZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
+_CONV="<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:/i.test(h)||/wa\\.me|whatsapp\\.com/i.test(h)){gtag('event','conversion',{'send_to':'AW-17913015728/7NiGCKCMyMQdELDby91C'})}},true)</script>"
+_ADDR='House of Balloons, 117/2, Kadipur Village, Sector 10, Gurugram, Haryana 122001'
+_FL='<p style="text-align:center;font-size:13px;opacity:.85;padding:10px"><a href="/privacy.html">Privacy Policy</a> | <a href="/contact.html">Contact</a><br>'+_ADDR+' | Open 24 hours</p>'
+def _shell(ti,ds,u,body):
+    return '<!doctype html><html lang="en-IN"><head>'+_GTM+'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+ti+'</title><meta name="description" content="'+ds+'"><link rel="canonical" href="'+u+'"><meta name="robots" content="index,follow"><style>'+_css+'</style></head><body>'+_GNS+'<div class="w"><div class="hd"><a href="/" style="text-decoration:none"><b style="font-size:20px;color:#fff">House of Balloons</b></a></div>'+body+'</div>'+_FL+_CONV+'</body></html>'
+_priv=('<h1>Privacy Policy</h1><p>House of Balloons ("we") provides balloon decoration services in Delhi NCR. This page explains what information we collect through this website and how we use it.</p>'
+'<h2>Information we collect</h2><p>We do not ask you to create an account. If you call or message us on WhatsApp, we receive your phone number and the details you share (name, date, venue, theme) so we can quote and book your decoration. This website also uses Google tools (Google Ads / Google Tag Manager) that use cookies to measure how many visitors contact us.</p>'
+'<h2>How we use it</h2><p>Only to reply to your enquiry, confirm bookings, deliver the service and improve our website and advertising. We do not sell your personal information.</p>'
+'<h2>Sharing</h2><p>We share information only with service providers needed to run the website and ads (such as Google) and when required by law.</p>'
+'<h2>Your choices</h2><p>You can block cookies in your browser settings, and ask us to delete your enquiry details by contacting us below.</p>'
+'<h2>Contact</h2><p>'+_ADDR+'<br>Phone / WhatsApp: <a href="tel:+918766288491">8766288491</a><br>Hours: Open 24 hours</p>')
+_cont=('<h1>Contact House of Balloons</h1><p>Birthday, anniversary, baby shower and kids theme balloon decoration in Delhi NCR.</p>'
+'<p><b>Address:</b> '+_ADDR+'<br><b>Phone:</b> <a href="tel:+918766288491">8766288491</a><br><b>Hours:</b> Open 24 hours</p>'
+'<a class="b" href="tel:+918766288491">Call 8766288491</a><a class="b" href="https://wa.me/918766288491?text=Hi,%20balloon%20decoration%20chahiye">WhatsApp par book karein</a>')
+open('privacy.html','w',encoding='utf8').write(_shell('Privacy Policy - House of Balloons','Privacy policy of House of Balloons, balloon decoration in Delhi NCR.',_u+'privacy.html',_priv))
+open('contact.html','w',encoding='utf8').write(_shell('Contact - House of Balloons, Gurugram','Contact House of Balloons: 117/2 Kadipur Village, Sector 10, Gurugram. Call 8766288491. Open 24 hours.',_u+'contact.html',_cont))
+for _f in ['index.html']+_gl.glob('balloon-decoration-*/index.html'):
+    _s=open(_f,encoding='utf8').read()
+    if 'GTM-WRPB7XSZ' in _s: continue
+    _s=_s.replace('<head>','<head>'+_GTM,1)
+    _s=_re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+_GNS,_s,1)
+    _i=_s.rfind('</body>')
+    _s=_s[:_i]+('' if _f!='index.html' and 'privacy.html' in _s else _FL)+_CONV+_s[_i:]
+    open(_f,'w',encoding='utf8').write(_s)
+_urls2=_urls+[_u+'contact.html',_u+'privacy.html']
+open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+x+'</loc><lastmod>'+datetime.date.today().isoformat()+'</lastmod><changefreq>weekly</changefreq><priority>'+('1.0' if x==_u else '0.8')+'</priority></url>' for x in _urls2)+'</urlset>\n')
