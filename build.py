@@ -138,12 +138,32 @@ def _page2(slug,nm,st,loc):
     open('balloon-decoration-'+slug+'/index.html','w',encoding='utf8').write(h)
 for _s,_n,_st,_l in _AR:
     _page2(_s,_n,_st,_l)
+
+# --- v8 (7 Dec 2026): Gurugram area pages ---
+_GA=[
+('sohna-road-gurugram','Sohna Road, Gurugram','Sohna Road, Sector 47-49, Sector 56, South City 2, Vatika India Next aur Badshahpur',[13,20,41,43],'Sohna Road ke society flat, apartment clubhouse aur banquet hall mein hum birthday, anniversary aur baby shower ki balloon decoration lagate hain. Sector 10 Kadipur se hamari team Sohna Road tak aati hai, venue aur samay bata dein.','Society clubhouse, flat ya terrace, banquet hall, restaurant aur cafe'),
+('golf-course-road-gurugram','Golf Course Road, Gurugram','Golf Course Road, Golf Course Extension Road, DLF Phase 5, Sector 54 aur Sector 56',[20,41,43,13],'Golf Course Road aur Extension Road ke high-rise apartment, club aur restaurant mein hum balloon decoration lagate hain. Building mein setup ka samay ya entry ka niyam ho to booking ke time bata dein, taaki team usi hisaab se pahunche.','High-rise apartment ka hall ya balcony, society club, restaurant, banquet hall aur cafe'),
+('dlf-phase-gurugram','DLF Phase 1-5, Gurugram','DLF Phase 1, 2, 3, 4 aur 5, Galleria aur Cyber City ke aas-paas ke sector',[41,43,13,20],'DLF Phase 1 se 5 ke ghar, apartment aur banquet hall mein hum birthday, anniversary aur baby shower ki decoration lagate hain. Ghar ki jagah ki photo WhatsApp par bhej dein, hum sahi package bata denge.','Ghar ka drawing room ya lawn, apartment clubhouse, banquet hall aur restaurant'),
+('sushant-lok-gurugram','Sushant Lok, Gurugram','Sushant Lok 1, 2 aur 3, Sector 28, Sector 43, MG Road aur Sikanderpur',[43,13,20,41],'Sushant Lok aur MG Road ke aas-paas ke ghar, society aur restaurant mein hum balloon decoration lagate hain. Backdrop, Name LED aur Age LED ke saath poora setup 3-4 ghante mein ho jata hai.','Ghar ya flat, society hall, restaurant, cafe aur chhota banquet hall'),
+('palam-vihar-gurugram','Palam Vihar, Gurugram','Palam Vihar, Sector 21, Sector 22, Sector 23, Dwarka Expressway ke sector aur Sector 109-114',[13,41,20,43],'Palam Vihar aur Dwarka Expressway ke society flat aur banquet hall mein hum birthday aur baby shower ki balloon decoration lagate hain. Advance booking aur sahi samay bata kar chalna behtar rehta hai.','Society flat ya clubhouse, banquet hall, ghar ka hall aur terrace'),
+('new-gurugram','New Gurugram, Gurugram','New Gurugram ke Sector 82 se 95, Sector 102-108, Manesar ki taraf ke society aur farmhouse',[20,13,43,41],'New Gurugram ke society flat, farmhouse aur banquet hall mein bhi hum balloon decoration lagate hain. Door hone ki wajah se 2-3 din pehle booking aur venue ka address bata dena behtar hai.','Society flat ya clubhouse, farmhouse, banquet hall aur lawn'),
+]
+_GAU=[]
+for _s,_n,_l,_im,_in,_vn in _GA:
+    _CD[_s]=dict(img=_im,loc=_l,intro=_in,venues=_vn,extra=('Kya '+_n+' me decoration ke liye alag charge lagta hai?','Package ka rate wahi rehta hai. Venue door ho ya setup ka samay badhe to travel charge alag ho sakta hai, jo hum booking ke time saaf bata dete hain.'))
+    os.makedirs('balloon-decoration-'+_s,exist_ok=True)
+    _page2(_s,_n,'Haryana',_l)
+    _GAU.append((_s,_n))
+_gp='balloon-decoration-gurugram/index.html'
+_gh=open(_gp,encoding='utf8').read()
+_gh=_gh.replace('<div class="f">','<h2>Gurugram ke area-wise pages</h2><p>'+' | '.join('<a href="../balloon-decoration-%s/">%s</a>'%(_s,_n) for _s,_n in _GAU)+'</p><div class="f">',1)
+open(_gp,'w',encoding='utf8').write(_gh)
 _links='<p><b>Service areas:</b> '+' | '.join('<a href="balloon-decoration-%s/">Balloon decoration in %s</a>'%(s,n) for s,n,_x,_y in _AR)+'</p>'
 t=t.replace('</section><footer class="ft">',_links+'</section><footer class="ft">',1)
 _alts='<script>(function(){function f(){document.querySelectorAll("img").forEach(function(i){if(!i.getAttribute("alt")){i.setAttribute("alt","Balloon decoration by House of Balloons, Delhi NCR")}})}f();setTimeout(f,1500);setTimeout(f,4000);new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true})})()</script>'
 _i=t.rfind('</body>')
 t=t[:_i]+_alts+t[_i:]
-_urls=[_u]+[_u+'balloon-decoration-'+s+'/' for s,_a,_b,_c in _AR]
+_urls=[_u]+[_u+'balloon-decoration-'+s+'/' for s,_a,_b,_c in _AR]+[_u+'balloon-decoration-'+_s+'/' for _s,_n in _GAU]
 open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+x+'</loc><lastmod>'+datetime.date.today().isoformat()+'</lastmod><changefreq>weekly</changefreq><priority>'+('1.0' if x==_u else '0.8')+'</priority></url>' for x in _urls)+'</urlset>\n')
 
 # --- v6 (20 Nov 2026): fast loading, FAQ accordion, WhatsApp button, PWA ---
