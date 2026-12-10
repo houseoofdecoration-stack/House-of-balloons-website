@@ -163,7 +163,7 @@ t=t.replace('</section><footer class="ft">',_links+'</section><footer class="ft"
 _alts='<script>(function(){function f(){document.querySelectorAll("img").forEach(function(i){if(!i.getAttribute("alt")){i.setAttribute("alt","Balloon decoration by House of Balloons, Delhi NCR")}})}f();setTimeout(f,1500);setTimeout(f,4000);new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true})})()</script>'
 _i=t.rfind('</body>')
 t=t[:_i]+_alts+t[_i:]
-_urls=[_u]+[_u+'balloon-decoration-'+s+'/' for s,_a,_b,_c in _AR]+[_u+'balloon-decoration-'+_s+'/' for _s,_n in _GAU]
+_urls=[_u,_u+'design-ideas/']+[_u+'balloon-decoration-'+s+'/' for s,_a,_b,_c in _AR]+[_u+'balloon-decoration-'+_s+'/' for _s,_n in _GAU]
 open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+x+'</loc><lastmod>'+datetime.date.today().isoformat()+'</lastmod><changefreq>weekly</changefreq><priority>'+('1.0' if x==_u else '0.8')+'</priority></url>' for x in _urls)+'</urlset>\n')
 
 # --- v6 (20 Nov 2026): fast loading, FAQ accordion, WhatsApp button, PWA ---
@@ -188,6 +188,8 @@ def _v6(t):
     if 'manifest.webmanifest' not in h:h=h.replace('</head>','<style>'+css+'</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head>',1)
     if 'serviceWorker' not in b:b=b.replace('</body>','<script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script></body>',1)
     return (h+b).replace('#ffd24d','#fff')
+_DI='<div style="text-align:center;margin:14px 0 22px"><a class="pill p1" href="design-ideas/" style="background:linear-gradient(90deg,#ff3fa4,#7b4dff);padding:11px 22px;font-size:14px">\U0001F4CC More Design Ideas</a></div>'
+if 'design-ideas/' not in t:t=t.replace('<section class="seo" id="about">',_DI+'<section class="seo" id="about">',1)
 t=_v6(t)
 open('index.html','w',encoding='utf8').write(t)
 print(n[0],len(s),len(t))
