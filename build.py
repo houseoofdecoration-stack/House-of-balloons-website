@@ -227,3 +227,26 @@ for _f in ['index.html']+_gl.glob('balloon-decoration-*/index.html'):
     open(_f,'w',encoding='utf8').write(_s)
 _urls2=_urls+[_u+'contact.html',_u+'privacy.html']
 open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+x+'</loc><lastmod>'+datetime.date.today().isoformat()+'</lastmod><changefreq>weekly</changefreq><priority>'+('1.0' if x==_u else '0.8')+'</priority></url>' for x in _urls2)+'</urlset>\n')
+
+# --- SEO pass (Dec 2026): single H1, image alts, more home text, opening hours, contact text ---
+_h=open('index.html',encoding='utf8').read()
+_h=_h.replace('<h1>HOUSE <span>OF</span><br>BALLOONS</h1>','<div class=h1x>HOUSE <span>OF</span><br>BALLOONS</div>')
+_h=_h.replace('.hd h1{','.hd .h1x,.hd h1{').replace('.hd h1 span{','.hd .h1x span,.hd h1 span{')
+_h=_h.replace('<img src=\\"img/01.jpg\\">','<img alt=\\"House of Balloons logo\\" src=\\"img/01.jpg\\">')
+_h=_h.replace('<img src=\\""+P35IC+"\\" style','<img alt=\\"\\" src=\\""+P35IC+"\\" style').replace('<img src=\\""+P35EL+"\\" style','<img alt=\\"\\" src=\\""+P35EL+"\\" style')
+if 'openingHoursSpecification' not in _h:
+    _h=_h.replace('"priceRange": "Rs 3000 - Rs 8000",','"priceRange": "Rs 3000 - Rs 8000", "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59"},',1)
+_MORE=('<h3>Hamari balloon decoration services</h3><p><b>Birthday balloon decoration:</b> 1st birthday, kids birthday aur adults birthday ke liye ring decoration, arch, theme backdrop, Name LED aur Age LED ke saath. '
+'<b>Anniversary aur couple decoration:</b> room ya hall me romantic balloon setup, heart shape aur rose theme. <b>Baby shower aur baby welcome:</b> gender-neutral, boy ya girl theme me soft colour balloon decoration. '
+'<b>Kids theme decoration:</b> Mickey Mouse, cars, cartoon aur jungle jaisi popular themes. <b>Naming ceremony, car boot aur surprise decoration</b> bhi ghar par lagayi jati hai.</p>'
+'<p>Gurugram me hamara studio hai, isliye Sohna Road, Golf Course Road, DLF Phase, Sushant Lok, Palam Vihar aur New Gurugram me jaldi setup milta hai. Noida, Greater Noida, Faridabad, Ghaziabad aur Delhi me bhi decoration lagaya jata hai. '
+'Pasand ki theme ke liye <a href="design-ideas/">balloon decoration design ideas</a> dekhein aur WhatsApp par bhejein.</p>')
+if 'Hamari balloon decoration services' not in _h:
+    _h=_h.replace('<p><b>Service areas:</b>',_MORE+'<p><b>Service areas:</b>',1)
+open('index.html','w',encoding='utf8').write(_h)
+_c=open('contact.html',encoding='utf8').read()
+if 'Service areas' not in _c:
+    _c=_c.replace('<a class="b" href="tel:',('<p><b>Service areas:</b> Gurugram, Delhi, Noida, Greater Noida, Faridabad aur Ghaziabad. '
+    '<b>Booking kaise karein:</b> call ya WhatsApp par date, jagah aur theme bata dein; hum rate aur available slot confirm karenge, advance booking recommended hai. '
+    '<b>Packages:</b> Rs 3,000 se Rs 8,000 tak. Pasand ke designs: <a href="/design-ideas/">balloon decoration design ideas</a>.</p><a class="b" href="tel:'),1)
+    open('contact.html','w',encoding='utf8').write(_c)
