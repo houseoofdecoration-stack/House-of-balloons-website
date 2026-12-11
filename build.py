@@ -250,3 +250,19 @@ if 'Service areas' not in _c:
     '<b>Booking kaise karein:</b> call ya WhatsApp par date, jagah aur theme bata dein; hum rate aur available slot confirm karenge, advance booking recommended hai. '
     '<b>Packages:</b> Rs 3,000 se Rs 8,000 tak. Pasand ke designs: <a href="/design-ideas/">balloon decoration design ideas</a>.</p><a class="b" href="tel:'),1)
     open('contact.html','w',encoding='utf8').write(_c)
+
+# --- SEO pass 2: hours/price on city pages, contact schema, privacy title ---
+_HRS='"openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59"}, "priceRange": "Rs 3000 - Rs 8000", '
+for _f in _gl.glob('balloon-decoration-*/index.html'):
+    _s=open(_f,encoding='utf8').read()
+    if 'openingHoursSpecification' not in _s:
+        _s=_s.replace('"telephone": "+918766288491", ','"telephone": "+918766288491", '+_HRS,1)
+        open(_f,'w',encoding='utf8').write(_s)
+_ct=open('contact.html',encoding='utf8').read()
+if 'application/ld+json' not in _ct:
+    _ld='<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://houseofballoon.in/#biz", "name": "House of Balloons", "url": "https://houseofballoon.in/", "telephone": "+918766288491", "image": "https://houseofballoon.in/img/03.jpg", '+_HRS+'"address": {"@type": "PostalAddress", "streetAddress": "117/2, Kadipur Village, Sector 10", "addressLocality": "Gurugram", "addressRegion": "Haryana", "postalCode": "122001", "addressCountry": "IN"}}</script>'
+    _ct=_ct.replace('</head>',_ld+'</head>',1)
+    open('contact.html','w',encoding='utf8').write(_ct)
+_pv=open('privacy.html',encoding='utf8').read()
+_pv=_pv.replace('<title>Privacy Policy - House of Balloons</title>','<title>Privacy Policy - House of Balloons, Balloon Decoration Delhi NCR</title>')
+open('privacy.html','w',encoding='utf8').write(_pv)
