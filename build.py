@@ -239,7 +239,7 @@ if 'openingHoursSpecification' not in _h:
 _MORE=('<h3>Hamari balloon decoration services</h3><p><b>Birthday balloon decoration:</b> 1st birthday, kids birthday aur adults birthday ke liye ring decoration, arch, theme backdrop, Name LED aur Age LED ke saath. '
 '<b>Anniversary aur couple decoration:</b> room ya hall me romantic balloon setup, heart shape aur rose theme. <b>Baby shower aur baby welcome:</b> gender-neutral, boy ya girl theme me soft colour balloon decoration. '
 '<b>Kids theme decoration:</b> Mickey Mouse, cars, cartoon aur jungle jaisi popular themes. <b>Naming ceremony, car boot aur surprise decoration</b> bhi ghar par lagayi jati hai.</p>'
-'<p>Gurugram me hamara studio hai, isliye Sohna Road, Golf Course Road, DLF Phase, Sushant Lok, Palam Vihar aur New Gurugram me jaldi setup milta hai. Noida, Greater Noida, Faridabad, Ghaziabad aur Delhi me bhi decoration lagaya jata hai. '
+'<p>Gurugram me based hone ki wajah se Sohna Road, Golf Course Road, DLF Phase, Sushant Lok, Palam Vihar aur New Gurugram me jaldi setup milta hai. Noida, Greater Noida, Faridabad, Ghaziabad aur Delhi me bhi decoration lagaya jata hai. '
 'Pasand ki theme ke liye <a href="design-ideas/">balloon decoration design ideas</a> dekhein aur WhatsApp par bhejein.</p>')
 if 'Hamari balloon decoration services' not in _h:
     _h=_h.replace('<p><b>Service areas:</b>',_MORE+'<p><b>Service areas:</b>',1)
